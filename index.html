@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Videographer 김찬혁 · 프로필 & 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyc:#9198A8;        /* studio backdrop, sampled from the portrait */
+  --cyc-deep:#7E8596;
+  --paper:#ECEEF1;
+  --card:#F7F8FA;
+  --ink:#1F2329;
+  --ink-2:#4A505B;
+  --line:#CDD1D8;
+  --orange:#EA6D24;     /* VISION logo */
+  --orange-ink:#B84F12;
+  --display:'Big Shoulders Display',Impact,sans-serif;
+  --text:'IBM Plex Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(236,238,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.bar img{height:26px;width:auto}
+.bar nav{display:flex;gap:4px}
+.bar nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--ink-2)}
+.bar nav a:hover{background:#fff;color:var(--ink)}
+.bar nav a.cta{background:var(--ink);color:#fff}
+.bar nav a.cta:hover{background:var(--orange)}
+@media (max-width:640px){.bar nav a:not(.cta){display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding:0 24px 6px;scrollbar-width:none}
+  .filters::-webkit-scrollbar{display:none}
+  .filters button{flex:none}}
+
+/* hero */
+.hero{background:var(--cyc);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:32px;min-height:min(86vh,760px)}
+.hero-copy{padding:72px 0 64px;align-self:center}
+.role{font-family:var(--display);font-weight:800;font-size:clamp(56px,9vw,128px);line-height:.86;letter-spacing:.01em;margin:0;color:var(--ink)}
+.role span{display:block;color:#fff}
+.name{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:36px 0 0}
+.name strong{font-size:clamp(34px,4.4vw,52px);font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.name em{font-style:normal;font-weight:500;font-size:18px;color:#E9ECF2}
+.lede{max-width:30em;margin:18px 0 32px;font-size:18px;color:#F4F5F8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-ink)}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+
+/* viewfinder portrait */
+.vf{position:relative;align-self:end;justify-self:center;width:min(100%,460px)}
+.vf img{width:100%;height:auto;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 86%,transparent),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 86%,transparent),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);
+  mask-composite:intersect}
+.vf .frame{position:absolute;inset:8% 8% 16% 8%;pointer-events:none}
+.vf .frame i{position:absolute;width:34px;height:34px;border:2.5px solid #fff}
+.vf .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.vf .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.vf .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.vf .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.osd{position:absolute;left:calc(8% + 16px);right:calc(8% + 16px);display:flex;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.osd.top{top:calc(8% + 12px)}
+.rec{display:inline-flex;align-items:center;gap:7px}
+.rec::before{content:"";width:11px;height:11px;border-radius:50%;background:#FF3B2F;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0}
+  .hero-copy{padding:48px 0 8px}
+  .vf{width:min(86%,380px)}
+}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
+.sec-head h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,6vw,76px);line-height:.9;margin:0;letter-spacing:.005em}
+.sec-head p{margin:0;color:var(--ink-2);max-width:34em}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:36px}
+.filters button{font:inherit;font-size:15px;font-weight:500;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);padding:8px 16px;border-radius:999px;cursor:pointer}
+.filters button:hover{border-color:var(--ink-2);color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.filters b{font-weight:500;opacity:.55;margin-left:4px}
+
+.group{margin-bottom:56px}
+.group[hidden]{display:none}
+.group h3{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em}
+.group > p{margin:0 0 20px;color:var(--ink-2);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 24px}
+.grid.vertical{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+
+.work{display:flex;flex-direction:column}
+.thumb{position:relative;display:block;border-radius:10px;overflow:hidden;background:#000;aspect-ratio:16/9}
+.vertical .thumb{aspect-ratio:9/16}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease,opacity .35s}
+.thumb:hover img{transform:scale(1.035);opacity:.82}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:20px 24px;background:linear-gradient(135deg,var(--cyc-deep),#2C313A);color:#fff;transition:opacity .35s}
+.thumb:hover .ph{opacity:.85}
+.ph b{font-size:clamp(22px,2.4vw,28px);font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.ph small{font-size:14px;color:#D5D9E0;margin-top:6px}
+.play{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;background:rgba(20,22,26,.78);color:#fff;font-size:13px;font-weight:600;padding:6px 12px 6px 10px;border-radius:999px}
+.play svg{width:12px;height:12px;fill:currentColor}
+.thumb:hover .play{background:var(--orange)}
+.work h4{font-size:17px;font-weight:600;line-height:1.45;margin:14px 0 2px;letter-spacing:-.01em}
+.work h4 a{text-decoration:none}
+.work h4 a:hover{text-decoration:underline;text-decoration-color:var(--orange);text-underline-offset:3px}
+.work .sub{font-size:14px;color:var(--ink-2);margin:0}
+.extra{font-size:14px;font-weight:600;color:var(--orange-ink);margin-top:6px;text-decoration:none}
+.extra:hover{text-decoration:underline}
+
+/* participation meters */
+.part{list-style:none;display:flex;gap:14px;margin:12px 0 0;padding:0;font-size:13px;color:var(--ink-2)}
+.part li{flex:1;min-width:0}
+.part .lab{display:flex;justify-content:space-between}
+.part .lab b{color:var(--ink);font-weight:600}
+.part .track{height:4px;background:var(--line);border-radius:4px;margin-top:4px;overflow:hidden}
+.part .fill{height:100%;background:var(--ink)}
+.part .fill.full{background:var(--orange)}
+.part li.none{opacity:.5}
+
+details.gear{margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+details.gear summary{cursor:pointer;font-weight:500;list-style:none;display:inline-flex;align-items:center;gap:6px}
+details.gear summary::-webkit-details-marker{display:none}
+details.gear summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font-size:13px;line-height:1}
+details.gear[open] summary::before{content:"−"}
+details.gear p{margin:6px 0 0;line-height:1.6}
+
+/* career */
+.career{background:var(--card);border-block:1px solid var(--line)}
+.years{display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+@media (max-width:860px){.years{grid-template-columns:1fr}}
+.year{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.year h3{font-family:var(--display);font-weight:800;font-size:40px;line-height:1;margin:0;color:var(--ink)}
+.year.now h3{color:var(--orange)}
+.year ul{list-style:none;margin:0;padding:0}
+.year li{padding:3px 0;font-size:15.5px}
+.year li small{display:block;color:var(--ink-2);font-size:13.5px}
+
+/* gear */
+.kit{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+@media (max-width:860px){.kit{grid-template-columns:1fr}}
+.main-gear{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.main-gear figure{margin:0;background:#fff;border-radius:12px;padding:22px;border:1px solid var(--line)}
+.main-gear img{aspect-ratio:1;object-fit:contain;width:100%}
+.main-gear figcaption{margin-top:12px;font-size:14px;color:var(--ink-2)}
+.main-gear figcaption b{display:block;color:var(--ink);font-size:16px;font-weight:600}
+.kit dl{margin:0}
+.kit dt{font-weight:700;font-size:15px;margin-top:22px}
+.kit dt:first-child{margin-top:0}
+.kit dd{margin:6px 0 0;color:var(--ink-2)}
+.kit dd ul{margin:0;padding-left:18px}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:96px 0 64px}
+.contact h2{font-family:var(--display);font-weight:900;font-size:clamp(56px,9vw,120px);line-height:.88;margin:0 0 40px}
+.contact h2 span{color:var(--cyc)}
+.lines{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.lines{grid-template-columns:1fr}}
+.line{border-top:1.5px solid #3C424C;padding-top:18px}
+.line .k{font-size:14px;color:#A8AFBC}
+.line a{display:block;font-size:clamp(24px,3.2vw,34px);font-weight:600;letter-spacing:-.01em;text-decoration:none;margin:4px 0 12px;overflow-wrap:anywhere}
+.line a:hover{color:var(--orange)}
+.copy{font:inherit;font-size:14px;font-weight:500;color:#fff;background:transparent;border:1.5px solid #55606E;border-radius:999px;padding:6px 14px;cursor:pointer}
+.copy:hover{border-color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:72px;font-size:13px;color:#8D95A3;flex-wrap:wrap}
+.foot img{height:22px;width:auto}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" aria-label="맨 위로"><img src="img/logo.png" alt="VISION Production & Film Crew"></a>
+    <nav aria-label="섹션">
+      <a href="#career">경력</a>
+      <a href="#works">작업물</a>
+      <a href="#gear">장비</a>
+      <a href="#contact" class="cta">연락하기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="소개" style="padding:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1 class="role">Video<span>grapher</span></h1>
+        <p class="name"><strong>김찬혁</strong><em>활동명 Ja_Nyuck</em></p>
+        <p class="lede">2018년부터 뮤직비디오, 라이브 중계, 행사 스케치, 브랜드 콘텐츠를 기획하고 촬영하고 편집해 왔습니다. 현재 Vision Film Crew 총괄 감독입니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">작업물 보기</a>
+          <a class="btn btn-ghost" href="#contact">연락처</a>
+        </div>
+      </div>
+      <figure class="vf" style="margin:0">
+        <img src="img/p1_0.jpg" alt="카메라를 어깨에 멘 김찬혁 감독 프로필 사진" width="960" height="1228">
+        <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="osd top" aria-hidden="true"><span class="rec">REC</span><span>4K 60P</span></div>
+      </figure>
+    </div>
+  </section>
+
+  <section id="career" class="career">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Career</h2>
+        <p>2018 – 2026 연도별 주요 이력</p>
+      </div>
+      <div class="years" id="years"></div>
+    </div>
+  </section>
+
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Works</h2>
+        <p>썸네일을 누르면 유튜브·인스타그램에서 영상이 열립니다. 막대는 기획·촬영·편집 참여율입니다.</p>
+      </div>
+      <div class="filters" role="group" aria-label="분야별 보기" id="filters"></div>
+      <div id="groups"></div>
+    </div>
+  </section>
+
+  <section id="gear">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Gear</h2>
+        <p>보유 장비와 사용 소프트웨어</p>
+      </div>
+      <div class="kit">
+        <div class="main-gear">
+          <figure><img src="img/p2_0.jpg" alt="Sony A7m5 카메라 바디"><figcaption><b>Sony A7m5</b>메인 바디</figcaption></figure>
+          <figure><img src="img/p2_1.jpg" alt="Sigma 28-105mm F2.8 렌즈"><figcaption><b>Sigma 28-105mm F2.8 Art</b>메인 렌즈</figcaption></figure>
+        </div>
+        <dl>
+          <dt>지원 · 모니터링</dt>
+          <dd><ul>
+            <li>스몰리그 삼각대 AD-120</li>
+            <li>필드 모니터 Godox GM55, Atomos Shogun Inferno</li>
+            <li>Accsoon CineView Nano 무선 영상 송신</li>
+          </ul></dd>
+          <dt>중계 · 편집</dt>
+          <dd><ul>
+            <li>Blackmagic Design ATEM Mini Extreme</li>
+            <li>MacBook Pro M5 Pro (18코어 CPU, 20코어 GPU, 48GB)</li>
+          </ul></dd>
+          <dt>소프트웨어</dt>
+          <dd>Premiere Pro, After Effects, Photoshop, Illustrator, OBS, ProPresenter</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s<br><span>shoot.</span></h2>
+    <div class="lines">
+      <div class="line">
+        <div class="k">전화</div>
+        <a href="tel:01094799291">010-9479-9291</a>
+        <button class="copy" data-copy="010-9479-9291">번호 복사</button>
+      </div>
+      <div class="line">
+        <div class="k">이메일</div>
+        <a href="mailto:calico285@gmail.com">calico285@gmail.com</a>
+        <button class="copy" data-copy="calico285@gmail.com">주소 복사</button>
+      </div>
+    </div>
+    <div class="foot">
+      <img src="img/logo.png" alt="VISION Production & Film Crew">
+      <span>© 김찬혁 (Ja_Nyuck). 프로필 사진 The Lilt studio.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const YT='https://www.youtube.com/watch?v=';
+const G={
+  film:{name:'단편영화 · 웹드라마',desc:'D.O.P 카메라 감독으로 참여한 극영화 작업'},
+  story:{name:'스토리 뮤직비디오',desc:'연출이 들어간 서사형 뮤직비디오'},
+  dance:{name:'댄스 커버',desc:'워십 댄스 커버 뮤직비디오'},
+  perf:{name:'퍼포먼스 뮤직비디오',desc:'싱크 촬영 기반의 퍼포먼스 영상'},
+  live:{name:'중계 · 라이브 실황',desc:'멀티캠 예배 중계와 라이브 클립'},
+  event:{name:'행사 스케치',desc:'수련회와 브랜드 행사 현장 기록'},
+  promo:{name:'지자체 · 해외 출장',desc:'홍보 영상과 해외 사역 영상'},
+  reels:{name:'릴스 · 숏폼',desc:'외교부 APEC 인터뷰와 브랜드 홍보 세로 영상',vertical:true},
+  yt:{name:'유튜브 콘텐츠',desc:'채널 콘텐츠 촬영 PD 및 제작'}
+};
+const W=[
+ {g:'film',img:'p3_0',t:'나도 모르는 사이에',s:'단편영화 · SLS 배급',p:[10,100,10],gear:'Sony FX9, Sony A7m3 / Sony PZ 28-135mm F4 G, Sony 24-70mm F2.8 GM',url:YT+'haRioBuFwKY'},
+ {g:'film',img:'p3_1',t:'당신도 누군가의 X였다',s:'웹드라마 · Pick Media 배급',p:[10,90,null],gear:'Sony FX9, Sony FX3 / Sony 16-35mm F2.8 GM, 24-70mm F2.8 GM, 70-200mm F2.8 GM',url:YT+'o8OXXaOkZ7E&t=91s'},
+ {g:'story',img:'p4_0',t:'When we were young (Cover by 그렉형)',s:'뮤비in부천',p:[10,90,100],gear:'Sony A7m3 / Sony 16-35mm F2.8 GM, Sigma 24-70mm F2.8 Art, Sony 70-200mm F2.8 GM',url:YT+'xybpPgIPA_g'},
+ {g:'story',img:'p4_1',t:'유권 (U-KWON) – Wanna Do (Feat. Woosoo)',s:'Official MV · 인물 후보정',p:[null,null,10],url:'https://youtu.be/GNQkcYXPsck'},
+ {g:'dance',img:'p4_2',t:'O Come All Ye Faithful : Holy Molly',s:'SLS Worship Project 댄스 커버 · 4K',p:[80,100,100],gear:'Sony A7s3 / Sony 16-35mm F2.8 GM',url:'https://youtu.be/xYnYmp37YD0'},
+ {g:'dance',img:'p4_3',t:'나는 노래하네 : SLS Young Praise Project',s:'워십 댄스 커버 · 원곡 J-US Ministry',p:[80,100,100],url:'https://youtu.be/CcYYr-m7In0'},
+ {g:'perf',img:'p5_0',t:'어거스트 콰이어 – Sing Forever',s:'뮤직비디오',p:[null,100,100],gear:'Sony A7m3 / Sigma 24-70mm F2.8 Art',url:YT+'gqY5SA3y2ng'},
+ {g:'perf',img:'p5_1',t:'나는 노래하네 : SLS Young Praise Project',s:'퍼포먼스 · 4K · 원곡 J-US Ministry',p:[80,100,100],gear:'Sony FX6 / Sony 24-70mm F2.8 GM, 70-200mm F2.8 GM OSS',url:YT+'0n-WGSu-TNA'},
+ {g:'perf',img:'p5_2',t:'축복 (The Blessing) _ To. Nepal',s:'2023 SLS 네팔 청년봉사단 5팀',p:[80,50,100],gear:'Sony A7m3, A7m4, AX700 / Samyang 35-150mm F2-2.8, Sony PZ 16-35mm F4 G',url:YT+'D00Pqt59N_U'},
+ {g:'perf',img:'p5_3',t:'SIRO – 명왕성 (Pluto)',s:'Official Music Video',p:[20,100,100],gear:'Sony A7m4 / Sony PZ 16-35mm F4 G, Samyang 35-150mm F2-2.8',url:YT+'bCwB8kSn4Xs'},
+ {g:'perf',img:'p5_4',t:'청.찬.사 1집 : 출정',s:'퍼포먼스 비디오 · 재생목록',p:[80,100,100],gear:'Sony FX3 ×2, A7m4 / Sony PZ 16-35mm F4 G, Samyang 35-150mm F2-2.8, Sony 70-200mm F2.8 GM II, 100-400mm F4.5-5.6 GM',url:'https://youtube.com/playlist?list=PLKa-RRfvetqM21TfPSoTFxEhG267dolLy'},
+ {g:'perf',img:null,ph:['청.찬.사 2집 : 항해','Performance Video'],t:'청.찬.사 2집 : 항해 퍼포먼스 비디오',s:'퍼포먼스 비디오 · Official (KOR/ENG)',p:[80,100,100],gear:'Sony FX3 ×2, A7m5 ×2, A7m4 ×2 / Sigma 28-105mm F2.8 Art ×2, Samyang AF 14mm F2.8 ×2, Sony 16-35mm F4 G, 28-70mm F2 GM, 100-400mm F4.5-5.6 GM OSS ×2 / DJI Ronin RS3 Pro, Sachtler Ace M 삼각대',url:YT+'WPrhIUEDZBE&list=PLUE4t_nP7fGw'},
+ {g:'perf',img:'p5_5',t:'울어도 괜찮다 – MIDBAAR (With. 최성호)',s:'Studio Praise',p:[100,100,100],gear:'Sony A7m4, A6700 / Sony PZ 16-35mm F4 G, Sigma 28-105mm F2.8 Art, Sony 18-105mm F4 G',url:YT+'OJVsYiZNY88'},
+ {g:'live',img:'p6_0',t:'헤리티지 정기예배 방송중계 Full Ver.',s:'2026.06 · 중계·촬영 총괄, PD 스위처',gear:'Blackmagic ATEM Mini Extreme / Sony FX3, A7s3, A7c / Sony 24-70mm F2.8 GM II, 70-200mm F2.8 GM OSS, Sigma 28-105mm F2.8 Art, Sony PZ 16-35mm F4 G, Samyang 14mm F2.8',url:'https://youtu.be/l7lN8Knhh_Q',extra:{label:'현장 스위처 캠 릴스 보기',url:'https://www.instagram.com/reel/DaVBzccAl-M/'}},
+ {g:'live',img:'p6_1',t:'I Feel Your Spirit (내 안에 주의 영이 있네)',s:'74th The Gospel Live Clip',p:[100,100,100],gear:'Sony FX3, A7s3, DJI Osmo Action 6 / Sony 24-70mm F2.8 GM II, 70-200mm F2.8 GM OSS, Sigma 28-105mm F2.8 Art, Sony PZ 16-35mm F4 G',url:YT+'firmlofsQBA'},
+ {g:'live',img:'p6_2',t:'Let It Rain',s:'75th The Gospel Live Clip',p:[100,100,100],gear:'Sony FX3, A7s3, A7c / Sony 24-70mm F2.8 GM II, 70-200mm F2.8 GM OSS, Sigma 28-105mm F2.8 Art, Sony PZ 16-35mm F4 G, Samyang 14mm F2.8',url:YT+'M3obzrKhi6s'},
+ {g:'event',img:'p7_0',t:'청년 54교구 겨울수련회 Recap',s:'2023 서울광염교회',p:[100,100,100],gear:'Sony FX30, A7m3 / Sony 18-105mm F4 G, Sigma 24-70mm F2.8 Art',url:YT+'AUjqs4GP9v0'},
+ {g:'event',img:'p7_1',t:'중등부 여름수련회 스케치',s:'2023',p:[100,100,100],gear:'Sony A7m4, A7m3 / Sony 24-70mm F2.8 GM II, Samyang 35-150mm F2-2.8',url:YT+'C3wMA2aewm0'},
+ {g:'event',img:'p7_2',t:'아코르 행사 촬영',s:'브랜드 행사',p:[null,70,null],gear:'Sony A7m4 / Sony PZ 16-35mm F4 G',url:YT+'6uIFsgq4Ato'},
+ {g:'event',img:'p7_3',t:'버드뮤직 Tone Show 현장 스케치',s:'브랜드 행사',p:[100,100,100],gear:'Sony A7m4, A6700 / Sony PZ 18-105mm F4 G, Sigma 28-105mm F2.8 Art',url:YT+'Fyf4MnhrJns&t=193s'},
+ {g:'event',img:null,ph:['푸드앤아트 페스티벌','2026 순천'],t:'2026 순천 푸드앤아트 페스티벌 스케치',s:'지역 축제 · 드론 촬영 포함',p:[0,100,100],gear:'Sony A7m5 / Sigma 28-105mm F2.8 Art / DJI Air 3S',url:'https://youtu.be/IAswe3pOWPw'},
+ {g:'promo',img:'p7_4',t:'옥천군 스마트시티 솔루션 확산사업 소개영상',s:'지자체 홍보영상',p:[100,100,100],gear:'Sony A7m4 / Sony PZ 16-35mm F4 G, 24-70mm F2.8 GM II / DJI Mavic 2 Pro',url:YT+'5pt3QIC7YUQ'},
+ {g:'promo',img:'p7_5',t:'러마일로 티처 홍보영상',s:'네팔교회 주일학교 교재 제작 사역 · 해외 출장',p:[50,100,100],gear:'Sony A7m4 / Sony PZ 16-35mm F4 G, Samyang 35-150mm F2-2.8',url:YT+'I9OkONzXRgk&t=150s'},
+ {g:'reels',img:'p8_0',t:'APEC 100인의 인터뷰 – 유홍준 관장',s:'경주 2025 APEC · 국립중앙박물관',p:[null,100,100],gear:'Sony A7m4, A7m3 / Sigma 28-105mm F2.8 Art, Sony 16-35mm F4 ZA',url:'https://www.instagram.com/reel/DQRD610kr04/'},
+ {g:'reels',img:'p8_1',t:'APEC 100인의 인터뷰 – 강수민 계장',s:'경주 2025 APEC · 부산지방항공청',p:[null,100,100],gear:'Sony A7m4, A7m3 / Sigma 28-105mm F2.8 Art, Sony 16-35mm F4 ZA',url:'https://www.instagram.com/reel/DPvl_6dkmP_/'},
+ {g:'reels',img:'p8_2',t:'크레센도 AI 음악 제작 – 고급 작곡편',s:'브랜드 홍보 릴스',p:[100,100,100],gear:'Sony A7m4 / Sigma 28-105mm F2.8 Art',url:'https://youtube.com/shorts/NWWdlhWqrQg'},
+ {g:'reels',img:'p8_3',t:'크레센도 AI 음악 제작 – 기본 작곡편',s:'브랜드 홍보 릴스',p:[100,100,100],gear:'Sony A7m4 / Sigma 28-105mm F2.8 Art',url:'https://youtube.com/shorts/wfFe0-VqGU4'},
+ {g:'yt',img:'p9_0',t:'[정동원] 17번째 생일기념! 생일상을 차려보았어요',s:'정동원TV · 촬영 PD',p:[null,70,null],gear:'Sony A7s3 / Sony 16-35mm F2.8 GM, 70-200mm F2.8 GM',url:YT+'rJS13s25hEo'},
+ {g:'yt',img:'p9_1',t:'나만의 인생기타 고르기',s:'버드뮤직',p:[10,100,100],gear:'Sony A7m4 / Sigma 28-105mm F2.8 Art',url:YT+'boGm95eWE6s&t=103s'},
+ {g:'yt',img:'p9_2',t:'[우아프렌즈] 뜻밖의 육아 시즌 1',s:'촬영 PD · 재생목록',p:[null,70,null],gear:'Sony A7s3, A7m4, AX700 / Sony 16-35mm F2.8 GM, 70-200mm F2.8 GM, Tamron 50-400mm F4.5-6.3',url:'https://youtube.com/playlist?list=PLSVcmrU_PFYL_qGHnZXjqophv_GgkPwHg'},
+ {g:'yt',img:'p9_3',t:'기타 리뷰 : Taylor 814ce Next Generation',s:'버드뮤직',p:[10,100,100],gear:'Sony A7m4 / Sigma 28-105mm F2.8 Art',url:YT+'bHMMWjTLpt8&t=46s'},
+ {g:'yt',img:'p9_4',t:'다시 선교의 문으로',s:'2023 네팔 청년봉사단 특별기획',p:[70,90,80],gear:'Sony A7s3, A7m4, AX700 / Sony 16-35mm F2.8 GM, 70-200mm F2.8 GM',url:YT+'gWvebQ0wQsM'},
+ {g:'yt',img:'p9_5',t:'이펙트 리뷰 : M-VAVE',s:'버드뮤직',p:[10,100,100],gear:'Sony A6700 / Sony 18-105mm F4 G',url:YT+'3HPkPMxEiRc'}
+];
+const CAREER=[
+ [2026,[['청.찬.사 2집 : 항해','퍼포먼스 비디오 촬영 디렉터'],['잔치공동체 오픈집회 : ABBA','카메라 오퍼레이터'],['헤리티지 미니스트리 정기예배','중계 및 촬영 감독'],['Vision Film Crew','총괄 감독 (현)'],['MIDBAAR','미디어 디렉터 (현)'],['SLS Worship Project ‘You Are Good’','촬영 디렉터'],['청.찬.사 1집 : 출정','퍼포먼스 비디오 촬영 디렉터']]],
+ [2025,[['경주 APEC 100인의 인터뷰','촬영 및 편집'],['SLS Worship Project ‘Praise’','촬영 디렉터'],['SLS 젊은교구 수련회','현장 스케치 영상'],['네팔 ‘러마일로티쳐 프로젝트’','해외 출장 영상 제작']]],
+ [2024,[['SLS 청년부 ‘아니, 근데 진짜’','광고 영상 제작'],['네팔 ‘뜨레이스디아스 프로젝트’','해외 출장 영상 제작'],['리빈카컴퍼니 ‘카잉’','프로덕션 디렉터'],['SLS 중등부 수련회','현장 스케치 영상']]],
+ [2023,[['미얀마 ‘더라이트 스튜디오’','해외 영상장비 전달 및 특강'],['구리시 스마트시티','홍보영상'],['The Blessing Project','디렉터 및 D.O.P'],['SLS 중등부 수련회','현장 스케치 영상'],['네팔 청년봉사단 ‘다시 선교의 문으로’','총괄 디렉터 및 D.O.P · 3분 무성영화, 인터뷰 Ep.1–2'],['[정동원TV] 17번째 생일 기념 생일상 콘텐츠','촬영 PD'],['SLS 청년 54교구 수련회','현장 스케치 영상'],['[우아프렌즈] 뜻밖의 육아 시즌 1','촬영 PD']]],
+ [2022,[['[뮤비in부천] When we were young _ Cover by 그렉형','디렉터 및 D.O.P'],['잔치공동체 촬영팀','카메라 오퍼레이터'],['WELOVE Creative Team 촬영팀','카메라 오퍼레이터'],['‘Equals’ Standard Jazz Band','미디어 서포터'],['SLS 청년부 연합 수련회 Media Project Team','디렉터'],['콜링콰이어 ‘Back to Life’ ‘촛불하나’ Live Clip','M/V 디렉터 · SBS 싱포골드 4위, WCG 2023 2관왕 팀'],['여수시 스마트시티','홍보영상'],['카페 ‘로스팅 하우스 허깅’','Video MKT']]],
+ [2021,[['웹드라마 ‘당신도 누군가의 X였다’','D.O.P 카메라 감독 · Pick Media 배급'],['단편 영화 ‘나도 모르는 사이에’','D.O.P 카메라 감독 · SLS 배급'],['SLS Young Praise Project','M/V 총괄 디렉터']]],
+ [2020,[['어거스트 콰이어 ‘Sing Forever’','M/V 총괄 디렉터'],['SLS Worship Project [Team : Holy Molly]','M/V 총괄 디렉터'],['SLS 청년 54교구 수련회','현장 스케치 영상']]],
+ [2019,[['Adriel Worship Team','미디어 매니저'],['SLS 고등부 수련회','현장 스케치 영상 2회']]],
+ [2018,[['SLS 고등부 수련회','현장 스케치 영상 2회']]]
+];
+
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+function part(p){
+  if(!p) return '';
+  const L=['기획','촬영','편집'];
+  return '<ul class="part">'+p.map((v,i)=>v==null
+    ?`<li class="none"><div class="lab"><span>${L[i]}</span><b>–</b></div><div class="track"></div></li>`
+    :`<li><div class="lab"><span>${L[i]}</span><b>${v}%</b></div><div class="track"><div class="fill${v===100?' full':''}" style="width:${v}%"></div></div></li>`).join('')+'</ul>';
+}
+function card(w){
+  const ig=w.url.includes('instagram'); const label=ig?'Instagram':(w.url.includes('playlist')?'재생목록':(w.url.includes('shorts')?'Shorts':'YouTube'));
+  return `<article class="work">
+    <a class="thumb" href="${esc(w.url)}" target="_blank" rel="noopener" aria-label="${esc(w.t)} – ${label}에서 보기">
+      ${w.img?`<img src="img/${w.img}.jpg" alt="" loading="lazy">`:`<span class="ph"><b>${esc(w.ph[0])}</b><small>${esc(w.ph[1])}</small></span>`}<span class="play">${PLAY}${label}</span></a>
+    <h4><a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.t)}</a></h4>
+    <p class="sub">${esc(w.s)}</p>
+    ${w.extra?`<a class="extra" href="${esc(w.extra.url)}" target="_blank" rel="noopener">${esc(w.extra.label)}</a>`:''}
+    ${part(w.p)}
+    ${w.gear?`<details class="gear"><summary>사용 장비</summary><p>${esc(w.gear)}</p></details>`:''}
+  </article>`;
+}
+const groups=document.getElementById('groups');
+groups.innerHTML=Object.entries(G).map(([k,g])=>{
+  const items=W.filter(w=>w.g===k);
+  return `<div class="group" data-g="${k}"><h3>${g.name}</h3><p>${g.desc}</p><div class="grid${g.vertical?' vertical':''}">${items.map(card).join('')}</div></div>`;
+}).join('');
+
+const F=document.getElementById('filters');
+F.innerHTML=`<button aria-pressed="true" data-f="all">전체<b>${W.length}</b></button>`+
+  Object.entries(G).map(([k,g])=>`<button aria-pressed="false" data-f="${k}">${g.name}<b>${W.filter(w=>w.g===k).length}</b></button>`).join('');
+F.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  F.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const f=b.dataset.f;
+  groups.querySelectorAll('.group').forEach(g=>g.hidden=!(f==='all'||g.dataset.g===f));
+});
+
+document.getElementById('years').innerHTML=CAREER.map(([y,items],i)=>
+  `<div class="year${i===0?' now':''}"><h3>${y}</h3><ul>${items.map(([a,b])=>`<li>${esc(a)}<small>${esc(b)}</small></li>`).join('')}</ul></div>`).join('');
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const old=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨';}
+  catch(e){b.textContent='길게 눌러 복사하세요';}
+  setTimeout(()=>b.textContent=old,1800);
+}));
+</script>
+</body>
+</html>
