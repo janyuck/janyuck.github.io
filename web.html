@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>촬영감독이 직접 찍고 만드는 홈페이지 · 김찬혁 (Ja_Nyuck)</title>
+<meta name="description" content="스톡 사진 없이, 영상감독이 직접 촬영한 사진과 영상으로 만드는 홈페이지. 촬영부터 오픈까지 한 사람이 책임집니다.">
+<meta property="og:title" content="직접 찍고, 직접 만드는 홈페이지 · Ja_Nyuck">
+<meta property="og:description" content="촬영부터 홈페이지 오픈까지 한 번에. 매장·교회·단체·1인 브랜드 홈페이지 제작.">
+<meta property="og:image" content="img/p6_0.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cyc:#9198A8;
+  --cyc-deep:#7E8596;
+  --paper:#ECEEF1;
+  --card:#F7F8FA;
+  --ink:#1F2329;
+  --ink-2:#4A505B;
+  --line:#CDD1D8;
+  --orange:#EA6D24;
+  --orange-ink:#B84F12;
+  --display:'Big Shoulders Display',Impact,sans-serif;
+  --text:'IBM Plex Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(236,238,241,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.bar img{height:26px;width:auto}
+.bar nav{display:flex;gap:4px}
+.bar nav a{text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:999px;color:var(--ink-2)}
+.bar nav a:hover{background:#fff;color:var(--ink)}
+.bar nav a.cta{background:var(--ink);color:#fff}
+.bar nav a.cta:hover{background:var(--orange)}
+@media (max-width:720px){.bar nav a:not(.cta):not(.home){display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:13px 22px;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn-primary{background:var(--orange);color:#fff}
+.btn-primary:hover{background:var(--orange-ink)}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.28)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:hover{background:var(--orange)}
+
+/* hero */
+.hero{background:var(--cyc);color:#fff;overflow:hidden;padding:0}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;min-height:min(82vh,720px);padding:56px 0}
+.kicker{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.02em;background:rgba(31,35,41,.18);padding:6px 12px;border-radius:999px;margin:0 0 22px}
+.role{font-family:var(--display);font-weight:800;font-size:clamp(56px,8.4vw,120px);line-height:.86;letter-spacing:.01em;margin:0;color:var(--ink)}
+.role span{display:block;color:#fff}
+.hero h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:30px 0 0}
+.lede{max-width:30em;margin:14px 0 30px;font-size:18px;color:#F4F5F8}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* browser-in-viewfinder */
+.shot{position:relative;justify-self:center;width:min(100%,560px)}
+.browser{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,22,26,.45)}
+.browser .chrome{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#E3E6EB}
+.browser .chrome i{width:10px;height:10px;border-radius:50%;background:#C3C8D0}
+.browser .chrome span{margin-left:10px;flex:1;background:#fff;border-radius:6px;font-size:12px;color:var(--ink-2);padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.browser .page{position:relative;aspect-ratio:16/10;overflow:hidden;background:#222}
+.browser .page img{width:100%;height:100%;object-fit:cover}
+.browser .page .fakenav{position:absolute;inset:0 0 auto 0;display:flex;justify-content:space-between;padding:14px 18px;color:#fff;font-size:12px;font-weight:600;background:linear-gradient(rgba(0,0,0,.45),transparent)}
+.browser .page .fakenav b{font-family:var(--display);font-size:16px;letter-spacing:.06em}
+.browser .page .fakehead{position:absolute;left:18px;bottom:18px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.browser .page .fakehead b{display:block;font-size:clamp(18px,2.2vw,24px);letter-spacing:-.02em}
+.browser .page .fakehead small{font-size:12px;opacity:.9}
+.shot .frame{position:absolute;inset:-18px;pointer-events:none}
+.shot .frame i{position:absolute;width:34px;height:34px;border:2.5px solid #fff}
+.shot .frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.shot .frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.shot .frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.shot .frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.osd{position:absolute;left:0;right:0;top:-48px;display:flex;justify-content:space-between;font-family:var(--display);font-weight:800;font-size:17px;letter-spacing:.06em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.rec{display:inline-flex;align-items:center;gap:7px}
+.rec::before{content:"";width:11px;height:11px;border-radius:50%;background:#FF3B2F;animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:72px;padding:48px 0 64px}
+}
+
+/* sections */
+section{padding:96px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,6vw,76px);line-height:.9;margin:0;letter-spacing:.005em}
+.sec-head p{margin:0;color:var(--ink-2);max-width:34em}
+
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px}
+@media (max-width:860px){.why{grid-template-columns:1fr}}
+.why article{border-top:1.5px solid var(--ink);padding:22px 0 8px}
+.why .no{font-family:var(--display);font-weight:800;font-size:22px;color:var(--orange)}
+.why h3{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px;line-height:1.35}
+.why p{margin:0;color:var(--ink-2)}
+.vs{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+@media (max-width:760px){.vs{grid-template-columns:1fr}}
+.vs > div{padding:26px 28px}
+.vs > div + div{background:var(--ink);color:#fff}
+.vs h4{margin:0 0 12px;font-size:15px;font-weight:600;color:var(--ink-2)}
+.vs > div + div h4{color:#F2A472}
+.vs ul{margin:0;padding:0;list-style:none}
+.vs li{padding:7px 0;border-top:1px solid var(--line);font-size:15.5px}
+.vs > div + div li{border-color:#3C424C}
+
+/* packages */
+.packs{background:var(--card);border-block:1px solid var(--line)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+@media (max-width:960px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px 26px}
+.plan.best{border:2px solid var(--ink);box-shadow:0 20px 40px -24px rgba(20,22,26,.5)}
+.plan .tag{position:absolute;top:-13px;left:24px;background:var(--orange);color:#fff;font-size:13px;font-weight:600;padding:4px 12px;border-radius:999px}
+.plan h3{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;margin:0;letter-spacing:.01em}
+.plan .for{margin:8px 0 18px;color:var(--ink-2);font-size:15px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.price s{color:#8D95A3;font-size:16px}
+.price strong{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.price strong small{font-size:18px;font-weight:600;margin-left:2px}
+.price em{font-style:normal;font-size:13px;font-weight:600;color:var(--orange-ink);background:#FCE9DD;padding:3px 9px;border-radius:999px}
+.plan ul{list-style:none;margin:18px 0 0;padding:0;flex:1}
+.plan li{position:relative;padding:6px 0 6px 26px;font-size:15.5px}
+.plan li::before{content:"";position:absolute;left:2px;top:14px;width:12px;height:7px;border-left:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(-45deg)}
+.plan li b{font-weight:600}
+.plan .meta{display:flex;gap:16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.plan .meta b{display:block;color:var(--ink);font-size:16px}
+.plan .btn{margin-top:20px;justify-content:center}
+
+.webonly{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+.wo-head{display:grid;grid-template-columns:auto 1fr;gap:8px 32px;align-items:end;margin-bottom:18px}
+@media (max-width:760px){.wo-head{grid-template-columns:1fr}}
+.wo-head h3{font-family:var(--display);font-weight:900;font-size:40px;line-height:1;margin:0}
+.wo-head p{margin:0;color:var(--ink-2);font-size:15px;max-width:44em}
+.tbl{overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;min-width:620px;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:14px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl thead th{border-top:0;font-size:13px;font-weight:600;color:var(--ink-2);padding-top:4px}
+.tbl tbody th{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:.02em;white-space:nowrap}
+.tbl td{color:var(--ink-2)}
+.tbl td.p{white-space:nowrap;color:var(--ink)}
+.tbl td.p s{color:#8D95A3;font-size:13px;margin-right:8px}
+.tbl td.p b{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.addons{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.addons span{background:var(--paper);padding:6px 12px;border-radius:999px}
+.addons span b{color:var(--orange-ink);font-weight:600;margin-left:4px}
+.addons .lab{background:var(--ink);color:#fff;font-weight:600}
+@media (max-width:700px){
+  .tbl table{min-width:0}
+  .tbl thead{display:none}
+  .tbl table,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block}
+  .tbl tr{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+  .tbl th,.tbl td{border:0;padding:0}
+  .tbl tbody th{grid-column:1}
+  .tbl td.p{grid-column:2;grid-row:1;text-align:right}
+  .tbl td:nth-of-type(1){grid-column:1/-1;margin-top:6px;font-size:14.5px}
+  .tbl td:nth-of-type(3)::before{content:"기간 "}
+  .tbl td:nth-of-type(4)::before{content:"수정 "}
+  .tbl td:nth-of-type(3),.tbl td:nth-of-type(4){display:inline;font-size:13.5px}
+  .tbl td:nth-of-type(3){grid-column:1}
+  .tbl td:nth-of-type(4){grid-column:2;text-align:right}
+}
+.care{margin-top:16px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:0;background:var(--ink);color:#fff;border-radius:16px;overflow:hidden}
+@media (max-width:960px){.care{grid-template-columns:1fr}}
+.care > div{padding:26px 28px}
+.care > div + div{border-left:1px solid #3C424C}
+@media (max-width:960px){.care > div + div{border-left:0;border-top:1px solid #3C424C}}
+.care h3{font-family:var(--display);font-weight:900;font-size:34px;line-height:1;margin:0 0 8px}
+.care p{margin:0;color:#B7BDC8;font-size:15px}
+.care h4{margin:0;font-size:17px;font-weight:600}
+.care .m{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:6px 0 8px}
+.care .m small{font-size:15px;font-weight:500;color:#B7BDC8}
+.notes{margin:22px 0 0;padding:0 0 0 18px;color:var(--ink-2);font-size:14px}
+.notes li{padding:2px 0}
+
+/* beta */
+.beta{background:var(--orange);color:#fff;padding:64px 0}
+.beta .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.beta .wrap{grid-template-columns:1fr}}
+.beta h2{font-family:var(--display);font-weight:900;font-size:clamp(40px,5.4vw,68px);line-height:1.05;margin:0 0 20px}
+.beta p{margin:0;font-size:17px;max-width:34em}
+.beta ul{margin:0;padding:22px 24px;list-style:none;background:rgba(31,35,41,.16);border-radius:14px}
+.beta li{padding:6px 0;font-size:15.5px;border-top:1px solid rgba(255,255,255,.25)}
+.beta li:first-child{border-top:0}
+.beta .btn{margin-top:22px}
+
+/* process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px;counter-reset:s}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--display);font-weight:800;font-size:30px;line-height:1;color:var(--orange)}
+.steps h3{font-size:18px;font-weight:700;margin:12px 0 6px;letter-spacing:-.01em}
+.steps p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.steps .d{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;background:var(--paper);padding:3px 10px;border-radius:999px}
+
+/* proof */
+.proof{background:var(--card);border-block:1px solid var(--line)}
+.proof-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
+@media (max-width:860px){.proof-grid{grid-template-columns:1fr 1fr;gap:24px 32px}}
+.proof-grid div{border-top:1.5px solid var(--ink);padding-top:16px}
+.proof-grid b{display:block;font-family:var(--display);font-weight:900;font-size:44px;line-height:1}
+.proof-grid span{font-size:15px;color:var(--ink-2)}
+.proof .more{margin-top:28px}
+
+/* faq */
+.faq{max-width:860px}
+.faq details{border-top:1px solid var(--line);padding:4px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink-2);font-weight:500;color:var(--ink-2)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 20px;color:var(--ink-2);max-width:44em}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;padding:96px 0 64px}
+.contact h2{font-family:var(--display);font-weight:900;font-size:clamp(56px,9vw,120px);line-height:.88;margin:0 0 20px}
+.contact h2 span{color:var(--cyc)}
+.contact .ask{color:#B7BDC8;max-width:38em;margin:0 0 40px}
+.contact .ask b{color:#fff;font-weight:600}
+.lines{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+@media (max-width:760px){.lines{grid-template-columns:1fr}}
+.line{border-top:1.5px solid #3C424C;padding-top:18px}
+.line .k{font-size:14px;color:#A8AFBC}
+.line a{display:block;font-size:clamp(24px,3.2vw,34px);font-weight:600;letter-spacing:-.01em;text-decoration:none;margin:4px 0 12px;overflow-wrap:anywhere}
+.line a:hover{color:var(--orange)}
+.copy{font:inherit;font-size:14px;font-weight:500;color:#fff;background:transparent;border:1.5px solid #55606E;border-radius:999px;padding:6px 14px;cursor:pointer}
+.copy:hover{border-color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:72px;font-size:13px;color:#8D95A3;flex-wrap:wrap}
+.foot img{height:22px;width:auto}
+.foot a{color:#B7BDC8}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="index.html" aria-label="포트폴리오 홈으로"><img src="img/logo.png" alt="VISION Production & Film Crew"></a>
+    <nav aria-label="섹션">
+      <a href="index.html" class="home">포트폴리오</a>
+      <a href="#packages">패키지</a>
+      <a href="#process">제작 과정</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="cta">상담 문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="소개">
+    <div class="wrap">
+      <div>
+        <p class="kicker">홈페이지 제작 · 김찬혁 (Ja_Nyuck)</p>
+        <h1 class="role">Shot<span>&amp; Built.</span></h1>
+        <h2>직접 찍고, 직접 만드는 홈페이지</h2>
+        <p class="lede">스톡 사진이나 휴대폰 사진 대신, 영상감독이 매장과 공간, 사람을 직접 촬영해서 홈페이지를 만듭니다. 촬영부터 오픈까지 한 사람이 끝까지 책임집니다.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#packages">패키지 보기</a>
+          <a class="btn btn-ghost" href="#contact">상담 문의</a>
+        </div>
+      </div>
+      <div class="shot" aria-hidden="true">
+        <div class="osd"><span class="rec">REC</span><span>4K 60P</span></div>
+        <div class="browser">
+          <div class="chrome"><i></i><i></i><i></i><span>www.your-brand.com</span></div>
+          <div class="page">
+            <img src="img/p6_0.jpg" alt="" width="710" height="396">
+            <div class="fakenav"><b>YOUR BRAND</b><span>소개 · 공간 · 오시는 길</span></div>
+            <div class="fakehead"><b>우리 공간을, 있는 그대로.</b><small>직접 촬영한 메인 영상이 첫 화면에 흐릅니다</small></div>
+          </div>
+        </div>
+        <div class="frame"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Why me</h2>
+        <p>홈페이지의 첫인상은 결국 사진과 영상에서 갈립니다.</p>
+      </div>
+      <div class="why">
+        <article>
+          <span class="no">01</span>
+          <h3>스톡 사진 없이,<br>전부 실사로</h3>
+          <p>다른 가게에서도 쓰는 이미지 대신 우리 공간, 우리 사람, 우리 제품을 직접 촬영해 씁니다.</p>
+        </article>
+        <article>
+          <span class="no">02</span>
+          <h3>첫 화면에<br>움직이는 영상</h3>
+          <p>뮤직비디오와 라이브 중계를 찍어 온 감독이 메인 배경 영상과 소개 영상까지 만듭니다.</p>
+        </article>
+        <article>
+          <span class="no">03</span>
+          <h3>촬영부터 오픈까지<br>한 사람이</h3>
+          <p>사진작가와 웹 업체를 따로 찾을 필요가 없습니다. 촬영 단계부터 홈페이지에 들어갈 구도로 찍습니다.</p>
+        </article>
+      </div>
+      <div class="vs">
+        <div>
+          <h4>일반적인 홈페이지 제작</h4>
+          <ul>
+            <li>사진은 고객이 직접 준비</li>
+            <li>부족하면 스톡 이미지로 채움</li>
+            <li>촬영이 필요하면 사진작가를 따로 섭외</li>
+            <li>영상은 별도 견적</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ja_Nyuck 홈페이지 제작</h4>
+          <ul>
+            <li>출장 촬영이 패키지에 포함</li>
+            <li>홈페이지 레이아웃에 맞춰 찍는 사진</li>
+            <li>메인 배경 영상과 소개 영상 제작</li>
+            <li>찍은 사진·영상은 SNS에도 바로 활용</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" class="packs">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Packages</h2>
+        <p>촬영 포함 패키지와 제작만 하는 WEB ONLY 중에서 고르세요. 모두 반응형(PC·모바일)으로 제작하고 네이버·구글 검색 등록까지 해 드립니다.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan">
+          <h3>BASIC</h3>
+          <p class="for">원페이지로 충분한 작은 매장, 1인 브랜드</p>
+          <div class="price"><s>69만원</s><strong>49<small>만원</small></strong><em>런칭가</em></div>
+          <ul>
+            <li>스크롤형 <b>원페이지</b> 홈페이지</li>
+            <li><b>사진 촬영 2시간</b> · 보정본 20컷</li>
+            <li>전화·카카오톡·지도 연결</li>
+            <li>링크 공유 미리보기 카드 설정</li>
+            <li>수정 2회</li>
+          </ul>
+          <div class="meta"><div><b>약 7일</b>촬영 후 오픈까지</div><div><b>2회</b>수정</div></div>
+          <a class="btn btn-dark" href="#contact">BASIC 상담하기</a>
+        </article>
+
+        <article class="plan best">
+          <span class="tag">가장 추천</span>
+          <h3>STANDARD</h3>
+          <p class="for">매장·공방·학원·교회처럼 공간이 중요한 곳</p>
+          <div class="price"><s>129만원</s><strong>99<small>만원</small></strong><em>런칭가</em></div>
+          <ul>
+            <li>최대 <b>5페이지</b> 홈페이지</li>
+            <li><b>사진 촬영 반나절(4시간)</b> · 보정본 40컷</li>
+            <li><b>메인 배경 영상</b> 30초 (첫 화면 자동 재생)</li>
+            <li>문의 폼 + 전화·카카오톡·지도 연결</li>
+            <li>인스타그램용 사진 10컷 별도 크롭</li>
+            <li>수정 3회</li>
+          </ul>
+          <div class="meta"><div><b>약 2주</b>촬영 후 오픈까지</div><div><b>3회</b>수정</div></div>
+          <a class="btn btn-primary" href="#contact">STANDARD 상담하기</a>
+        </article>
+
+        <article class="plan">
+          <h3>PREMIUM</h3>
+          <p class="for">브랜드 이야기까지 제대로 보여주고 싶은 곳</p>
+          <div class="price"><s>199만원</s><strong>159<small>만원</small></strong><em>런칭가</em></div>
+          <ul>
+            <li>최대 <b>8페이지</b> 홈페이지</li>
+            <li><b>사진·영상 촬영 하루(8시간)</b> · 보정본 60컷</li>
+            <li>메인 배경 영상 + <b>브랜드 소개 영상 1분</b></li>
+            <li>대표 인터뷰 촬영</li>
+            <li>릴스·쇼츠용 세로 영상 3개</li>
+            <li>수정 4회</li>
+          </ul>
+          <div class="meta"><div><b>약 3주</b>촬영 후 오픈까지</div><div><b>4회</b>수정</div></div>
+          <a class="btn btn-dark" href="#contact">PREMIUM 상담하기</a>
+        </article>
+      </div>
+
+      <div class="webonly" id="webonly">
+        <div class="wo-head">
+          <h3>WEB ONLY</h3>
+          <p>이미 사진과 영상이 있거나 촬영이 필요 없다면 홈페이지 제작만 맡기세요. 사진은 고객님이 준비하고, 부족한 부분은 상업적으로 쓸 수 있는 이미지로 채웁니다.</p>
+        </div>
+        <div class="tbl" role="region" aria-label="촬영 없는 제작 단가표" tabindex="0">
+          <table>
+            <thead>
+              <tr><th scope="col">상품</th><th scope="col">구성</th><th scope="col">런칭가</th><th scope="col">기간</th><th scope="col">수정</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ONE PAGE</th>
+                <td>스크롤형 원페이지 · 전화·카카오톡·지도 연결 · 링크 미리보기 카드</td>
+                <td class="p"><s>39만원</s><b>29만원</b></td>
+                <td>약 5일</td><td>2회</td>
+              </tr>
+              <tr>
+                <th scope="row">BUSINESS</th>
+                <td>최대 5페이지 · 문의 폼 · 네이버·구글 검색 등록 · 사진 기본 보정</td>
+                <td class="p"><s>79만원</s><b>59만원</b></td>
+                <td>약 10일</td><td>3회</td>
+              </tr>
+              <tr>
+                <th scope="row">BRAND</th>
+                <td>최대 8페이지 · 맞춤 디자인 · 갤러리·공지 페이지 · 보유 영상 편집 1개</td>
+                <td class="p"><s>119만원</s><b>89만원</b></td>
+                <td>약 3주</td><td>4회</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="addons">
+          <span class="lab">나중에 촬영 추가</span>
+          <span>사진 촬영 2시간 · 20컷 <b>+25만원</b></span>
+          <span>사진 촬영 반나절 · 40컷 <b>+40만원</b></span>
+          <span>메인 배경 영상 30초 <b>+20만원</b></span>
+          <span>페이지 추가 <b>+8만원 / 1페이지</b></span>
+        </div>
+      </div>
+
+      <div class="care">
+        <div>
+          <h3>CARE</h3>
+          <p>오픈 후 관리는 월 구독으로 맡기세요. 홈페이지를 직접 고칠 필요가 없습니다.</p>
+        </div>
+        <div>
+          <h4>기본 관리</h4>
+          <div class="m">월 5만원 <small>/ 첫 달 무료</small></div>
+          <p>호스팅·도메인 연결 관리, 월 1회 문구·사진 교체, 영업시간·메뉴 변경 반영</p>
+        </div>
+        <div>
+          <h4>시즌 촬영 관리</h4>
+          <div class="m">월 12만원</div>
+          <p>기본 관리 + 분기마다 2시간 추가 촬영으로 신메뉴·시즌 사진을 계속 새로 교체</p>
+        </div>
+      </div>
+
+      <ul class="notes">
+        <li>런칭가는 사례 공개에 동의해 주시는 분께 적용됩니다.</li>
+        <li>출장비: 남양주·구리·서울 동부 무료, 그 외 지역은 거리에 따라 별도 안내드립니다.</li>
+        <li>도메인 구입비(연 2~3만원 내외)는 실비로 별도입니다.</li>
+        <li>교회·선교단체·비영리 단체는 따로 상담해 주세요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="beta" aria-label="첫 제작 사례 모집">
+    <div class="wrap">
+      <div>
+        <h2>첫 사례 2곳을<br>모집합니다</h2>
+        <p>STANDARD 패키지를 실비로 제작해 드립니다. 대신 제작 과정과 결과물을 포트폴리오로 공개하고, 짧은 후기를 남겨 주세요.</p>
+        <a class="btn btn-dark" href="#contact">사례 모집 신청하기</a>
+      </div>
+      <ul>
+        <li>대상: 남양주·구리·서울 동부의 매장, 공방, 교회, 단체</li>
+        <li>조건: 촬영 전후 사진과 홈페이지 공개 동의</li>
+        <li>비용: 실비(출장·도메인 등)만 부담</li>
+        <li>모집: 선착순 2곳</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Process</h2>
+        <p>상담부터 오픈까지 STANDARD 기준 약 2~3주가 걸립니다.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>상담</h3><p>업종, 목적, 원하는 분위기를 듣고 패키지와 페이지 구성을 정합니다.</p><span class="d">1일</span></li>
+        <li><h3>촬영 기획</h3><p>홈페이지 레이아웃을 먼저 잡고, 그 자리에 들어갈 컷 리스트를 만듭니다.</p><span class="d">2~3일</span></li>
+        <li><h3>현장 촬영</h3><p>공간, 사람, 제품, 메인 영상을 하루 안에 촬영합니다.</p><span class="d">촬영일</span></li>
+        <li><h3>제작·보정</h3><p>사진 보정과 영상 편집을 하며 홈페이지를 만들고 시안을 공유합니다.</p><span class="d">5~10일</span></li>
+        <li><h3>수정·오픈</h3><p>피드백을 반영하고 도메인을 연결해 오픈합니다. 검색 등록까지 마칩니다.</p><span class="d">2~3일</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="proof" aria-label="경력">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Behind the lens</h2>
+        <p>홈페이지 사진과 영상을 찍는 사람이 누구인지 확인해 보세요.</p>
+      </div>
+      <div class="proof-grid">
+        <div><b>2018–</b><span>뮤직비디오, 중계, 브랜드 콘텐츠 촬영</span></div>
+        <div><b>4K 60P</b><span>Sony A7m5 기반 사진·영상 촬영</span></div>
+        <div><b>5년</b><span>교회 방송팀장 · 멀티캠 라이브 중계</span></div>
+        <div><b>Crew</b><span>Vision Film Crew 총괄 감독 · MIDBAAR 미디어 디렉터</span></div>
+      </div>
+      <a class="btn btn-dark more" href="index.html#works">영상 작업물 보기</a>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>FAQ</h2>
+        <p>자주 받는 질문</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>홈페이지를 제가 직접 수정할 수 있나요?</summary>
+          <p>기본 제작 방식은 직접 코딩한 빠르고 가벼운 홈페이지라, 수정은 CARE 관리로 맡기시는 게 가장 편합니다. 직접 수정하길 원하시면 상담 때 말씀해 주세요. 관리자 화면이 있는 빌더 방식으로 제작해 드릴 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>촬영한 사진과 영상은 다른 곳에도 써도 되나요?</summary>
+          <p>네. 보정본은 모두 전달해 드리며, 인스타그램·네이버 플레이스·블로그·전단 등 고객님의 홍보 목적으로 자유롭게 쓰실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>직원이나 손님이 사진에 나와도 괜찮나요?</summary>
+          <p>얼굴이 나오는 분께는 촬영 전 초상권 동의를 받습니다. 동의서 양식은 제가 준비해 가고, 원하지 않는 분은 얼굴이 나오지 않게 촬영합니다.</p>
+        </details>
+        <details>
+          <summary>도메인과 호스팅은 어떻게 되나요?</summary>
+          <p>도메인은 고객님 명의로 구입해 소유권이 고객님께 있습니다. 호스팅은 별도 서버 비용이 거의 들지 않는 방식으로 연결해 드립니다.</p>
+        </details>
+        <details>
+          <summary>촬영 날 날씨가 안 좋거나 매장 준비가 덜 되면요?</summary>
+          <p>외관 촬영이 중요한 경우 일정을 한 번 무료로 조정해 드립니다. 매장 정리와 진열은 촬영 전에 미리 부탁드립니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s<br><span>build.</span></h2>
+    <p class="ask">문의하실 때 <b>업종, 지역, 원하는 패키지, 희망 오픈 시기</b>를 함께 알려 주시면 더 빠르게 안내드릴 수 있습니다.</p>
+    <div class="lines">
+      <div class="line">
+        <div class="k">전화</div>
+        <a href="tel:01094799291">010-9479-9291</a>
+        <button class="copy" data-copy="010-9479-9291">번호 복사</button>
+      </div>
+      <div class="line">
+        <div class="k">이메일</div>
+        <a href="mailto:calico285@gmail.com?subject=%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%20%EC%A0%9C%EC%9E%91%20%EB%AC%B8%EC%9D%98">calico285@gmail.com</a>
+        <button class="copy" data-copy="calico285@gmail.com">주소 복사</button>
+      </div>
+    </div>
+    <div class="foot">
+      <img src="img/logo.png" alt="VISION Production & Film Crew">
+      <span>© 김찬혁 (Ja_Nyuck) · <a href="index.html">영상 포트폴리오</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const old=b.textContent;
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨';}
+  catch(e){b.textContent='길게 눌러 복사하세요';}
+  setTimeout(()=>b.textContent=old,1800);
+}));
+</script>
+</body>
+</html>
